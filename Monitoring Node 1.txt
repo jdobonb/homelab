@@ -1,0 +1,17 @@
+## Monitoring Node 1
+
+### Pasos hechos sobre
+
+- Add ingress rules to VCN
+- sudo firewall-cmd --permanent --zone=public --add-service=http
+- sudo firewall-cmd --permanent --zone=public --add-service=https
+- sudo firewall-cmd --reload
+
+### Por hacer
+
+- IPv4 e IPv6 fijas
+- Cambiar hostname
+- Desplegar
+    - Caddy (En vez de Traefik para evitar dependencias)
+    - Ntfy.sh
+    - Gatus
