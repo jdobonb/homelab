@@ -1,17 +1,62 @@
+SPDX-License-Identifier: EUPL-1.2
 ## Monitoring Node 1
+
+Ntfy topic "xyz-107214-status"
+
+https://github.com/TwiN/gatus/pull/1360
 
 ### Pasos hechos sobre
 
-- Add ingress rules to VCN
+- sudo dnf config-manager --add-repo https://pkgs.tailscale.com/stable/oracle/10/tailscale.repo
+- sudo dnf install tailscale
+- sudo systemctl enable --now tailscaled
+- sudo tailscale up
+- sudo dnf install podman
+- Add ingress rules to VCN (Remove then SSH, note by default there are some ICMP ones)
 - sudo firewall-cmd --permanent --zone=public --add-service=http
 - sudo firewall-cmd --permanent --zone=public --add-service=https
+- sudo firewall-cmd --add-forward-port=port=80:proto=tcp:toport=8080 --permanent
+- sudo firewall-cmd --add-forward-port=port=443:proto=tcp:toport=8443 --permanent
 - sudo firewall-cmd --reload
+- sudo useradd -m -s /bin/bash podman
+- sudo loginctl enable-linger podman
+- sudo su podman
+    - mkdir .ssh
+    - chmod 700 .ssh
+    - touch .ssh/authorized_keys
+    - chmod 600 .ssh/authorized_keys
+- ssh podman@
+    - mkdir -p  ~/.config/containers/systemd/
+- sudo firewall-cmd --permanent --new-zone=vpn
+- sudo firewall-cmd --permanent --zone=vpn --change-interface=tailscale0
+- sudo firewall-cmd --permanent --zone=vpn --add-service=ssh
+- sudo firewall-cmd --reload
+
+- Pasos descritos en https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/howto-change-instance-host-name.htm
+    - sudo hostnamectl set-hostname mad-mon-01
+    - ...
+
+- IPv4 e IPv6 fijas
+    - Añadir a Cloudflare y desactivar la protección
+
+- systemctl --user daemon-reload
+- sudo usermod -a -G systemd-journal podman
 
 ### Por hacer
 
-- IPv4 e IPv6 fijas
 - Cambiar hostname
 - Desplegar
     - Caddy (En vez de Traefik para evitar dependencias)
     - Ntfy.sh
     - Gatus
+
+## Documentar
+
+- Razonamiento del diseño de la monitorización
+- Por que usar x86_64 en vez de un ARM
+
+
+POR DOCUMENTAR
+- KEYS
+    https://docs.dnscontrol.org/provider/cloudflareapi#api-tokens-recommended
+- Correo cca

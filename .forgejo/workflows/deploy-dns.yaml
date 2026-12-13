@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
+# SPDX-License-Identifier: EUPL-1.2
+
+name: "Deploy DNS domain configuration"
+enable-email-notifications: true
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths: ["domains/**"]
+
+jobs:
+  deploy:
+    runs-on: "docker"
+    container:
+      image: "docker.io/dnscontrol/dnscontrol"
+
+    steps:
+      - name: "Checkout Repository"
+        uses: "actions/checkout@v7"
+
+      - name: "Apply DNS Corrections"
+        run: "/usr/local/bin/dnscontrol push"
+        env:
+          CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+          DNS_CONTROL_NTFY_SH_TOPIC_NAME: "${{ secrets.DNS_CONTROL_NTFY_SH_TOPIC_NAME }}"
