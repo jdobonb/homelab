@@ -33,7 +33,7 @@ gitignore:
 
 .PHONY: domains
 domains:
-	dnscontrol push --config ./domains/entrypoint.js --creds ./domains/creds.json
+	cd domains && dnscontrol push --config entrypoint.js --creds creds.json
 
 .PHONY: ping
 ping:
