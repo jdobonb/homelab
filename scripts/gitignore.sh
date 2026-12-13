@@ -9,10 +9,10 @@
 set -x
 
 {
-  printf "# >>> MACHINE GENERATED FILE, DO NOT EDIT!\n"
-  printf "# >>> Created by running \`make gitignore\` at the repository root.\n\n"
-} > .gitignore
+	printf "# >>> MACHINE GENERATED FILE, DO NOT EDIT!\n"
+	printf "# >>> Created by running \`make gitignore\` at the repository root.\n\n"
+} >.gitignore
 
 find ./gitignore.d -name "*.gitignore" | while IFS= read -r SCRIPT_PATH; do
-  cat "$SCRIPT_PATH" >> .gitignore
+	cat "$SCRIPT_PATH" >>.gitignore
 done

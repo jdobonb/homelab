@@ -4,6 +4,6 @@
 version = 1
 
 [[annotations]]
-path = ".idea/*"
+path = [".idea/**", "domains/types-dnscontrol.d.ts"]
 SPDX-FileCopyrightText = "Jorge Dobón Blanco <jorge@dobon.dev>"
 SPDX-License-Identifier = "CC0-1.0"

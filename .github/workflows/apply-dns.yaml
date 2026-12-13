@@ -1,10 +1,13 @@
 # SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
-# SPDX-License-Identifier: EUPL-1.2
+# SPDX-License-Identifier: CC0-1.0
 
 name: "Apply DNS domain configuration"
 
 on:
   workflow_dispatch:
+  schedule:
+    - # The 43-minute drift has been chosen to avoid triggering the workflow in high-load times.
+      cron: "43 */6 * * *"
   push:
     branches: ["main"]
     paths: ["domains/**"]

@@ -1,5 +1,8 @@
 #!/usr/bin/env make
 
+# SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
+# SPDX-License-Identifier: EUPL-1.2
+
 # Enable strict POSIX compliance mode.
 .POSIX:
 
