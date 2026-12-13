@@ -31,19 +31,9 @@ fix:
 gitignore:
 	sh ./scripts/gitignore.sh
 
-DNS_CONTROL_FLAGS = --config ./domains/config.js --creds ./domains/creds.dec.json
-
 .PHONY: domains
 domains:
-	dnscontrol preview $(DNS_CONTROL_FLAGS)
-
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
-	@echo "@  WARNING: This is a potentially destructive action  @"
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
-	@echo
-	@read -p "Press enter to continue or abort with Ctrl-C: "
-
-	dnscontrol push $(DNS_CONTROL_FLAGS)
+	dnscontrol push --config ./domains/entrypoint.js --creds ./domains/creds.json
 
 .PHONY: ping
 ping:

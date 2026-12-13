@@ -876,7 +876,7 @@ declare function CSYNC(name: string, serial: number, flags: number, types: strin
  *
  * # `no_ns`
  *
- * To prevent DNSControl from accidentally deleting your nameservers (at the parent domain), registrar updates are disabled if the list of nameservers for a zone (as computed from `dnsconfig.js`) is empty.
+ * To prevent DNSControl from accidentally deleting your nameservers (at the parent domain), registrar updates are disabled if the list of nameservers for a zone (as computed from `entrypoint.js`) is empty.
  *
  * This can happen when a provider doesn't give any control over the apex NS records, there are no default nameservers, there are no `NAMESERVER()` statements, and the provider returns an empty list of nameservers (such as Gandi and Vercel).
  *
@@ -1265,7 +1265,7 @@ declare function DOMAIN_ELSEWHERE(name: string, registrar: string | DomainModifi
  *
  * `DOMAIN_ELSEWHERE_AUTO` is useful when you control a domain's registrar but the DNS zones are managed by another system. Luckily you have enough access to that other system that you can query it to determine the zone's nameservers.
  *
- * For example, suppose you own a domain but the DNS servers for it are in Azure. Further suppose that something in Azure maintains the zones (automatic or human). Azure picks the nameservers for the domains automatically, and that list may change occasionally.  `DOMAIN_ELSEWHERE_AUTO` allows you to easily query Azure to determine the domain's delegations so that you do not need to hard-code them in your dnsconfig.js file.
+ * For example, suppose you own a domain but the DNS servers for it are in Azure. Further suppose that something in Azure maintains the zones (automatic or human). Azure picks the nameservers for the domains automatically, and that list may change occasionally.  `DOMAIN_ELSEWHERE_AUTO` allows you to easily query Azure to determine the domain's delegations so that you do not need to hard-code them in your entrypoint.js file.
  *
  * For example these two statements are equivalent:
  *
@@ -1845,7 +1845,7 @@ declare function HTTPS(name: string, priority: number, target: string, params: s
  *
  * ## Conflict handling
  *
- * It is considered as an error for a `dnsconfig.js` to both ignore and insert the same record in a domain. This is done as a safety mechanism.
+ * It is considered as an error for a `entrypoint.js` to both ignore and insert the same record in a domain. This is done as a safety mechanism.
  *
  * This will generate an error:
  *
@@ -1969,7 +1969,7 @@ declare function IGNORE(labelSpec: string, typeSpec?: string, targetSpec?: strin
  * With `IGNORE_EXTERNAL_DNS` enabled, DNSControl will:
  * - Detect the TXT record at `a-myapp.example.com` as an external-dns ownership record
  * - Ignore both the TXT record and the A record at `myapp.example.com`
- * - Only manage the records you explicitly define in your `dnsconfig.js`
+ * - Only manage the records you explicitly define in your `entrypoint.js`
  *
  * ## Comparison with other options
  *
@@ -2732,7 +2732,7 @@ declare function LUA(name: string, rtype: string, contents: string | string[], .
  * seconds for the two DKIM `CNAME` records, where a shorter TTL causes
  * `dkim=temperror` results. Without a `TTL()` the zone's
  * [`DefaultTTL`](DefaultTTL.md) applies, which is 300 seconds unless the
- * `dnsconfig.js` sets another one.
+ * `entrypoint.js` sets another one.
  *
  * ## Complete example
  *
@@ -2972,7 +2972,7 @@ declare function MIGADU_BUILDER(name: string, opts: { label?: string; verify?: s
 /**
  * `MIKROTIK_FORWARDER` manages a RouterOS DNS forwarder entry (`/ip/dns/forwarders`). The `name` parameter can be a domain name (e.g. `corp.example.com`) or an arbitrary alias (e.g. `my-upstream`). These named entries can then be referenced as the target of [`MIKROTIK_FWD`](MIKROTIK_FWD.md) records.
  *
- * Forwarder records must be placed in the synthetic zone `_forwarders.mikrotik`. This zone should appear **before** any zones that reference its entries by name in `dnsconfig.js` to ensure proper creation order.
+ * Forwarder records must be placed in the synthetic zone `_forwarders.mikrotik`. This zone should appear **before** any zones that reference its entries by name in `entrypoint.js` to ensure proper creation order.
  *
  * See the [MikroTik RouterOS provider page](../../provider/mikrotik.md) for full configuration details.
  *
@@ -3120,9 +3120,9 @@ declare function MX(name: string, priority: number, target: string, ...modifiers
  *
  * # How to prevent changing the parent NS records?
  *
- * If dnsconfig.js has zero `NAMESERVER()` commands for a domain, it will use the API to remove all non-default nameservers.
+ * If entrypoint.js has zero `NAMESERVER()` commands for a domain, it will use the API to remove all non-default nameservers.
  *
- * If `dnsconfig.js` has 1 or more `NAMESERVER()` commands for a domain, it will use the API to add those nameservers (unless, of course, they already exist).
+ * If `entrypoint.js` has 1 or more `NAMESERVER()` commands for a domain, it will use the API to add those nameservers (unless, of course, they already exist).
  *
  * So how do you tell DNSControl not to make any changes at all? Use the special Registrar called "NONE". It makes no changes.
  *
@@ -3380,7 +3380,7 @@ declare function NAPTR(subdomain: string, order: number, preference: number, ter
  * );
  * ```
  *
- * The main caveat of `NO_PURGE` is that intentionally deleting records becomes more difficult. Suppose a `NO_PURGE` zone has an record such as A("ken", "1.2.3.4"). Removing the record from `dnsconfig.js` will not delete "ken" from the domain. DNSControl has no way of knowing the record was deleted from the file The DNS record must be removed manually. Users of `NO_PURGE` are prone to finding themselves with an accumulation of orphaned DNS records. That's easy to fix for a small zone but can be a big mess for large zones.
+ * The main caveat of `NO_PURGE` is that intentionally deleting records becomes more difficult. Suppose a `NO_PURGE` zone has an record such as A("ken", "1.2.3.4"). Removing the record from `entrypoint.js` will not delete "ken" from the domain. DNSControl has no way of knowing the record was deleted from the file The DNS record must be removed manually. Users of `NO_PURGE` are prone to finding themselves with an accumulation of orphaned DNS records. That's easy to fix for a small zone but can be a big mess for large zones.
  *
  * ## Support
  *
@@ -3497,7 +3497,7 @@ declare function NewRegistrar(name: string, type?: string, meta?: object): strin
  *     ```
  *     {% endcode %}
  *
- *     {% code title="dnsconfig.js" %}
+ *     {% code title="entrypoint.js" %}
  *     ```javascript
  *     D("dnscontrol.org", REGISTRAR("my_registrar"), SERVICE("my_dns_provider"),
  *       OPENPGPKEY(
@@ -3534,7 +3534,7 @@ declare function NewRegistrar(name: string, type?: string, meta?: object): strin
  *     ```
  *     {% endcode %}
  *
- *     {% code title="dnsconfig.js" %}
+ *     {% code title="entrypoint.js" %}
  *     ```javascript
  *     D("dnscontrol.org", REGISTRAR("my_registrar"), SERVICE("my_dns_provider"),
  *       OPENPGPKEY(
@@ -3563,7 +3563,7 @@ declare function NewRegistrar(name: string, type?: string, meta?: object): strin
  *     ```
  *     {% endcode %}
  *
- *     {% code title="dnsconfig.js" %}
+ *     {% code title="entrypoint.js" %}
  *     ```javascript
  *     D("dnscontrol.org", REGISTRAR("my_provider"), SERVICE("my_provider"),
  *       OPENPGPKEY(
@@ -3972,14 +3972,14 @@ declare function REV(address: string): string;
 /**
  * `REVCOMPAT()` controls which RFC the [`REV()`](REV.md) function adheres to.
  *
- * Include one of these two commands near the top `dnsconfig.js` (at the global level):
+ * Include one of these two commands near the top `entrypoint.js` (at the global level):
  *
  * ```javascript
  * REVCOMPAT("rfc2317");  // RFC 2117: Compatible with old files.
  * REVCOMPAT("rfc4183");  // RFC 4183: Adopt the newer standard.
  * ```
  *
- * `REVCOMPAT()` is global for all of `dnsconfig.js`. It must appear before any use of `REV()`; If not, behavior is undefined.
+ * `REVCOMPAT()` is global for all of `entrypoint.js`. It must appear before any use of `REV()`; If not, behavior is undefined.
  *
  * # RFC 4183 vs RFC 2317
  *
@@ -4534,7 +4534,7 @@ declare function TTL(ttl: Duration): RecordModifier;
  *
  * It is possible that the provider code in DNSControl rejects strings that the DSP accepts. This is because the test is done in code, not by querying the provider's API. It is possible that the code was written to work around a bug (such as rejecting a string with a back-tick) but now that bug has been fixed.
  *
- * All such checks are in `providers/${providername}/auditrecords.go`. You can try removing the check that you feel is in error and see if the provider's API accepts the record. You can do this by running the integration tests, or by simply adding that record to an existing `dnsconfig.js` and seeing if `dnscontrol push` is able to push that record into production. (Be careful if you are testing this on a domain used in production.)
+ * All such checks are in `providers/${providername}/auditrecords.go`. You can try removing the check that you feel is in error and see if the provider's API accepts the record. You can do this by running the integration tests, or by simply adding that record to an existing `entrypoint.js` and seeing if `dnscontrol push` is able to push that record into production. (Be careful if you are testing this on a domain used in production.)
  *
  * @see https://docs.dnscontrol.org/language-reference/domain-modifiers/txt
  */
@@ -4593,7 +4593,7 @@ declare function URL301(name: string, target: string, ...modifiers: RecordModifi
 /**
  * `getConfiguredDomains` getConfiguredDomains is a helper function that returns the domain names
  * configured at the time the function is called. Calling this function early or later in
- * `dnsconfig.js` may return different results. Typical usage is to iterate over all
+ * `entrypoint.js` may return different results. Typical usage is to iterate over all
  * domains at the end of your configuration file.
  *
  * Example for adding records to all configured domains:

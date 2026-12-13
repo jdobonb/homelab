@@ -9,7 +9,7 @@
   },
 
   "include": [
-    "dnsconfig.js",
+    "entrypoint.js",
     "types-dnscontrol.d.ts"
   ]
 }
