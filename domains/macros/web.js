@@ -26,7 +26,7 @@
  */
 function WEB_BUILDER(name, ipv4, ipv6) {
     if (ipv4 === null && ipv6 === null) {
-        PANIC("A");
+        PANIC("At least either IPv4 or IPv6 must be provided to build the web service '" + name + "'");
     }
 
     var modifiers = [];

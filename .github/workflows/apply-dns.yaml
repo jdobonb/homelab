@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
 # SPDX-License-Identifier: EUPL-1.2
 
-name: "Deploy DNS domain configuration"
+name: "Apply DNS domain configuration"
 
 on:
   workflow_dispatch:

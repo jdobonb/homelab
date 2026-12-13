@@ -15,25 +15,34 @@ help:
 
 .PHONY: lint
 lint:
+	# Licenses.
+	reuse lint
+
 	# Shell scripting.
 	shfmt --diff .
 	sh ./scripts/shellcheck.sh
 
 .PHONY: fix
 fix:
-	# Licenses
-	reuse lint
+	# Licenses.
+	reuse download --all
 
 	# Shell scripting.
 	shfmt --write .
+
+DNS_CONTROL_FLAGS = --config entrypoint.js --creds "!creds.sh"
 
 .PHONY: gitignore
 gitignore:
 	sh ./scripts/gitignore.sh
 
 .PHONY: domains
-domains:
-	cd domains && dnscontrol push --config entrypoint.js --creds creds.json
+domains-apply:
+	cd domains && dnscontrol push $(DNS_CONTROL_FLAGS)
+
+.PHONY: domains
+domains-preview:
+	cd domains && dnscontrol preview $(DNS_CONTROL_FLAGS)
 
 .PHONY: ping
 ping:

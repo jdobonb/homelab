@@ -678,3 +678,7 @@ FodyWeavers.xsd
 
 *.kdev4
 .kdev4/
+# SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
+# SPDX-License-Identifier: CC0-1.0
+
+book
