@@ -33,11 +33,15 @@ fix:
 	# Shell scripting.
 	shfmt --write .
 
-DNS_CONTROL_FLAGS = --config entrypoint.js --creds "!creds.sh"
+.PHONY: lock
+lock:
+	gh actions-lock
 
 .PHONY: gitignore
 gitignore:
 	sh ./scripts/gitignore.sh
+
+DNS_CONTROL_FLAGS = --config entrypoint.js --creds "!creds.sh"
 
 .PHONY: domains
 domains-apply:
