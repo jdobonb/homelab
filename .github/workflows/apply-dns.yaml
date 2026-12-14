@@ -6,8 +6,8 @@ name: "Apply DNS domain configuration"
 on:
   workflow_dispatch:
   schedule:
-    - # The 43-minute drift has been chosen to avoid triggering the workflow in high-load times.
-      cron: "43 */6 * * *"
+    # The 43-minute drift has been chosen to avoid triggering the workflow in high-load times.
+    - cron: "43 */6 * * *"
   push:
     branches: ["main"]
     paths: ["domains/**"]
