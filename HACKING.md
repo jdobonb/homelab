@@ -5,8 +5,7 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 # Hacking
 
-This document _only_ explains how to work with the repository, the hierarchy
-and organization of the repository is available at [ARCHITECTURE.md](./ARCHITECTURE.md).
+This document _only_ explains how to work with this repository and its organization.
 _Please note that this file is only about the repository and its codebase,
 not the project overall, read the paragraph below._
 
@@ -35,7 +34,7 @@ For **linting and fixing** the codebase, the system must have available:
 [DNSControl] must be available to **manage DNS records**.
 
 The [GitHub CLI] and the [official action lock extension][gh-action-lock].
-must be installed to manage [GitHub Actions].
+must be installed to manage [GitHub Actions][gh-actions].
 
 ## Usage
 
@@ -50,15 +49,15 @@ and finally running a module specific target.
 There are only a few top-level directories to take care of, here each one of them
 is explained:
 
-| Directory     | Explanation |
-|---------------|-------------|
-| `.github`     |             |
-| `.deployment` |             |
-| `.docs`       |             |
-| `.domains`    |             |
-| `gitignore.d` |             |
-| `LICENSES`    |             |
-| `scripts`     |             |
+| Directory       | Explanation                                                                                     |
+|-----------------|-------------------------------------------------------------------------------------------------|
+| `//.github`     | [GitHub] specific files, e.g., [Actions][gh-actions].                                           |
+| `//deployment`  | [Ansible] deployment configuration files.                                                       |
+| `//docs`        | The documentation of the project, written in [mdBook]                                           |
+| `//domains`     | Declarative DNS configuration with [DNSControl].                                                |
+| `//gitignore.d` | Files to be merge in the global `//.gitignore` file when running `make gitignore`.              |
+| `//LICENSES`    | A local copy of every licence legal text used in the project, automatically managed by [REUSE]. |
+| `//scripts`     | Non-module specific auxiliary scripts for the codebase.                                         |
 
 [homelab-docs]: https://docs.homelab.dobon.dev
 
@@ -75,8 +74,11 @@ is explained:
 [shfmt]: https://github.com/patrickvane/shfmt
 [shellcheck]: https://www.shellcheck.net
 
+[Ansible]: https://ansible.com
 [DNSControl]: https://dnscontrol.org
+[mdBook]: https://rust-lang.github.io/mdBook/index.html
 
-[GitHub Actions]: https://github.com/features/actions
+[GitHub]: https://github.com
+[gh-actions]: https://github.com/features/actions
 [GitHub CLI]: https://cli.github.com
 [gh-action-lock]: https://github.com/github/gh-actions-lock

@@ -7,9 +7,8 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 Configurations and automations for my personal [home server].
 
-Check [//HACKING.md](./HACKING.md) for information about usage and
-[//ARCHITECTURE.md](./ARCHITECTURE.md) to learn more about the hierarchy
-and organization of the repository. _Please note that these two files are only
+Check [//HACKING.md](./HACKING.md) for information about usage and to learn more about the hierarchy
+and organization of the repository. _Please note that this file is only
 about the repository and its codebase, not the project overall, read the paragraph below._
 
 The [project's online documentation][homelab-docs], whose local copy is available
