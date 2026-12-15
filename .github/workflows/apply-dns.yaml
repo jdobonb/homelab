@@ -16,7 +16,7 @@ on:
     paths: ["domains/**"]
 
 jobs:
-  deploy:
+  apply:
     runs-on: "ubuntu-latest"
 
     steps:
