@@ -4,6 +4,6 @@
 version = 1
 
 [[annotations]]
-path = [".idea/**", "domains/types-dnscontrol.d.ts"]
+path = [".idea/**", "domains/types-dnscontrol.d.ts", ".github/workflows/actions.lock"]
 SPDX-FileCopyrightText = "Jorge Dobón Blanco <jorge@dobon.dev>"
 SPDX-License-Identifier = "CC0-1.0"

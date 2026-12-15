@@ -3,6 +3,9 @@
 
 name: "Apply DNS domain configuration"
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
   schedule:
@@ -13,7 +16,7 @@ on:
     paths: ["domains/**"]
 
 jobs:
-  deploy:
+  apply:
     runs-on: "ubuntu-latest"
 
     steps:
