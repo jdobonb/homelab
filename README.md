@@ -5,24 +5,27 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 # Jorge Dobón Blanco's HomeLab
 
-Configurations and automations of my personal [home server].
+Configurations and automations for my personal [home server].
+
+Check [//HACKING.md](./HACKING.md) for information about usage and
+[//ARCHITECTURE.md](./ARCHITECTURE.md) to learn more about the hierarchy
+and organization of the repository. _Please note that these two files are only
+about the repository and its codebase, not the project overall, read the paragraph below._
+
+The [project's online documentation][homelab-docs], whose local copy is available
+at the `//docs` directory, documents the imperative bits of the network
+and the design choices that have been taken for the whole project.
 
 ## AI Disclosure
 
 No Generative Artificial Intelligence (_GenAI_) or Large Language Models (_LLMs_)
-tools have been used for writing the code or documentation of project.
+tools have been used for writing the code or documentation of this project.
 
-As December 12 of 2026 the following models have been used for suggestions
-of naming, research and explanations, always asking and checking
-the original sources when possible:
+As December 12 of 2026 the following models/platforms have been used for naming suggestions,
+research and explanations, always asking and checking  the original sources when possible:
 
 - _Mistral Vibe_.
 - _Claude Sonnet 5.5_.
-- _Google Gemini 3 Flash_.
-- _Google Gemini 3.1 Pro_.
-- _Google Gemini 3.5 Flash-Lite_.
-- _Google Gemini 3.6 Flash_.
-- _Google Gemini 3.1 Pro_.
 - _Google Gemini 4 Hydrogen_.
 
 ## Copyright
@@ -32,12 +35,14 @@ identifiers, _adjacent_ LICENSE files or automatically as instructed by the `REU
 this project follows the [REUSE Specification - Version 3.3][REUSE-3.3].
 
 Except the projects vendored inside the `//vendor` directory, which retain their original terms,
-any file of the repository will be under the terms of one of the following licenses:
+every file of the repository will be under the terms of one of the following licenses:
 - The [_European Public License 1.2_][EUPL-1.2].
 - The [_Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International_ license][CC-BY-NC-SA-4.0].
 - The [_Creative Commons Public Domain Zero 1.0 Universal_ license][CC0-1.0].
 
 A local copy of the legal texts is available inside the `//LICENSES` directory.
+
+[homelab-docs]: https://docs.homelab.dobon.dev
 
 [home server]: https://en.wikipedia.org/wiki/Home_server
 

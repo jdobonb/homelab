@@ -63,3 +63,4 @@ POR DOCUMENTAR
     https://docs.dnscontrol.org/provider/cloudflareapi#api-tokens-recommended
 - Correo cca
 - gh extension install github/gh-actions-lock
+- Ntfy well-known prefixes (inside the secrets page)
