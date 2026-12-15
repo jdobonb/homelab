@@ -3,6 +3,9 @@
 
 name: "Apply DNS domain configuration"
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
   schedule:

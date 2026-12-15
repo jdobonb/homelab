@@ -3,6 +3,9 @@
 
 name: "Lint the codebase for errors"
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
   pull_request:
