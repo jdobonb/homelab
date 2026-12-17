@@ -20,8 +20,17 @@ and the design choices that have been taken for the whole project.
 No Generative Artificial Intelligence (_GenAI_) or Large Language Models (_LLMs_)
 tools have been used for writing the code or documentation of this project.
 
+The overall philosophy to follow is the one described in the
+[Technical Review RFD 801 by Oxide Computer][oxide-rfd-801], which can be summed up as:
+
+- Always be rigorous.
+- Lower the complexity when reasonable.
+- Strive for comprehensibility.
+- Never use LLM generated-output at _personal writing_ (that is, expected to be writen by a human),
+ e.g., documentation, comments, etc.
+
 As December 12 of 2026 the following models/platforms have been used for naming suggestions,
-research and explanations, always asking and checking  the original sources when possible:
+research and explanations, always asking and checking the original sources when possible:
 
 - _Mistral Vibe_.
 - _Claude Sonnet 5.5_.
@@ -44,6 +53,8 @@ A local copy of the legal texts is available inside the `//LICENSES` directory.
 [homelab-docs]: https://docs.homelab.dobon.dev
 
 [home server]: https://en.wikipedia.org/wiki/Home_server
+
+[oxide-rfd-801]: https://rfd.shared.oxide.computer/rfd/0801
 
 [SPDX]: https://en.wikipedia.org/wiki/Software_Package_Data_Exchange
 [REUSE-3.3]: https://reuse.software/spec-3.3/
