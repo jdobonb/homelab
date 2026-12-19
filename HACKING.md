@@ -33,6 +33,8 @@ For **linting and fixing** the codebase, the system must have available:
 
 [DNSControl] must be available to **manage DNS records**.
 
+To locally interact with the documentation at `//docs` [mdBook] is required.
+
 The [GitHub CLI] and the [official action lock extension][gh-action-lock].
 must be installed to manage [GitHub Actions][gh-actions].
 

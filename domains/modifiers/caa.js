@@ -22,7 +22,7 @@
 var CAA_MODIFIER = CAA_BUILDER({
     label: "@",
 
-    iodef: "mailto:cca@dobon.dev",
+    iodef: "mailto:caa@dobon.dev",
     iodef_critical: true,
 
     issue: [
