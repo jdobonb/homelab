@@ -3,8 +3,6 @@
 
 ## Monitoring Node 1
 
-Ntfy topic "xyz-107214-status"
-
 https://github.com/TwiN/gatus/pull/1360
 
 ### Pasos hechos sobre
@@ -54,13 +52,5 @@ https://github.com/TwiN/gatus/pull/1360
 
 ## Documentar
 
-- Razonamiento del diseño de la monitorización
-- Por que usar x86_64 en vez de un ARM
-
-
-POR DOCUMENTAR
-- KEYS
-    https://docs.dnscontrol.org/provider/cloudflareapi#api-tokens-recommended
-- Correo cca
-- gh extension install github/gh-actions-lock
-- Ntfy well-known prefixes (inside the secrets page)
+- Correo caa@dobon.dev
+- Correo security@dobon.dev

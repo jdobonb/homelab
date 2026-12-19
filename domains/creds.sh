@@ -15,7 +15,7 @@
 # - |CLOUDFLARE_API_TOKEN|: A Cloudflare API token valid for DNSControl,
 #                           see <https://docs.homelab.dobon.dev/secrets#cloudflare-api-tokens-for-dnscontrol>.
 # - |DNS_CONTROL_NTFY_SH_TOPIC_NAME|: The ntfy.sh topic to send notifications when changes are applied,
-#                                     see <https://docs.homelab.dobon.dev/secrets#ntfy-sh-topic-names>
+#                                     see <https://docs.homelab.dobon.dev/secrets#ntfysh-topic-names>
 
 set -x
 
