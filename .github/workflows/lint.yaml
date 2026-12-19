@@ -16,10 +16,10 @@ jobs:
 
     steps:
       - name: "Checkout repository"
-        uses: "actions/checkout@v7"
+        uses: "actions/checkout@v7.0.1"
 
       - name: "Install linting dependencies"
-        uses: "awalsh128/cache-apt-pkgs-action@v2"
+        uses: "awalsh128/cache-apt-pkgs-action@v2.0.4"
         with:
           packages: "reuse shfmt shellcheck"
           version: "${{ env.ImageOS }}-${{ env.ImageVersion }}"
