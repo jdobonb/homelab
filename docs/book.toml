@@ -3,5 +3,5 @@
 
 [book]
 title = "Jorge Dobón Blanco's HomeLab Documentation"
-authors = ["Jorge Dobón Blanco"]
+authors = ["Jorge Dobón Blanco <jorge@dobon.dev>"]
 language = "en"
