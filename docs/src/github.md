@@ -56,6 +56,7 @@ to avoid deploying outdated tools and leak secrets, set them to the following:
 ## Miscellaneous Changes
 
 - Go to `General` > `Features` and disable `Projects`.
+- Go to `Code, planning, and automation` > `Pages` and set the `Custom domain` to `docs.107214.xyz`.
 
 [Diátaxis]: https://diataxis.fr
 [how-to guide]: https://diataxis.fr/how-to-guides

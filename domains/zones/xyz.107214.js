@@ -35,4 +35,6 @@ D("107214.xyz", REGISTRAR("none"), SERVICE("cloudflare"),
     _public_web_service("@"),
     _public_web_service("status"),
     _public_web_service("notify"),
+
+    CNAME("docs", "jdobonb.github.io."),
 );

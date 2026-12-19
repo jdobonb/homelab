@@ -51,6 +51,10 @@ domains-apply:
 domains-preview:
 	cd domains && dnscontrol preview $(DNS_CONTROL_FLAGS)
 
+.PHONY: docs
+docs:
+	mdbook build docs
+
 .PHONY: ping
 ping:
 	echo TODO
