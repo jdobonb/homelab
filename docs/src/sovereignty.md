@@ -32,8 +32,8 @@ In this table is exemplified these tech stack differences:
 ## Avoid Getting Locked Out of the Homelab
 
 This repository relies on the services provided by GitHub. Even though there are
-excellent _selfhostable_ alternatives, the project configurations are keep on a managed
-external platform to avoid a circular dependency.
+excellent _selfhostable_ alternatives, the project configurations and web documentation
+are keep on a managed external platform to avoid a circular dependency.
 
 This decision has been done for the scenario of a critical configuration error
 taking a big chunk of the infrastructure down, making a GitOps fix deploy impossible.
