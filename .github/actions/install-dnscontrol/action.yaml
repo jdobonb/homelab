@@ -16,9 +16,9 @@ runs:
         curl                      \
           --fail                  \
           --location              \
-          --output dnscontrol.deb \
+          --output /tmp/dnscontrol.deb \
           https://github.com/DNSControl/dnscontrol/releases/download/v5.12.0/dnscontrol-5.12.0.amd64.deb
 
     - name: "Install DNSControl"
       shell: "sh"
-      run: "sudo dpkg --install dnscontrol.deb"
+      run: "sudo dpkg --install /tmp/dnscontrol.deb"
