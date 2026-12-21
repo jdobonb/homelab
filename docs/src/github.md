@@ -48,15 +48,17 @@ to avoid deploying outdated tools and leak secrets, set them to the following:
    - Enable `Dependabot security updates`
    - Enable `Grouped security updates`
 - At `Code Security` > `Tools`:
-  1. Click the `Set up` dropdown button,
-  2. Choose the `Default` preset
+  1. Click the `Set up` dropdown button.
+  2. Choose the `Default` preset.
   3. At the summary pop-up, click `Enable CodeQL` button.
 - Enable `Secret Protection` and below it `Push protection`.
 
 ## Miscellaneous Changes
 
 - Go to `General` > `Features` and disable `Projects`.
-- Go to `Code, planning, and automation` > `Pages` and set the `Custom domain` to `docs.107214.xyz`.
+- At the `Code, planning, and automation` > `Pages` section:
+  1. Set the `Custom domain` entry to `docs.107214.xyz`.
+  2. Enable `Enforce HTTPS` (a little wait may be required as certificates are emit).
 
 [Diátaxis]: https://diataxis.fr
 [how-to guide]: https://diataxis.fr/how-to-guides

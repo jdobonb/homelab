@@ -1,3 +1,5 @@
+---
+
 # SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
 # SPDX-License-Identifier: CC0-1.0
 
@@ -17,12 +19,17 @@ jobs:
     steps:
       - name: "Checkout repository"
         uses: "actions/checkout@v7.0.1"
+        with:
+          persist-credentials: false
 
-      - name: "Install linting dependencies"
+      - name: "Install linting dependencies provided by Canonical"
         uses: "awalsh128/cache-apt-pkgs-action@v2.0.4"
         with:
-          packages: "reuse shfmt shellcheck"
+          packages: "reuse shfmt shellcheck yamllint"
           version: "${{ env.ImageOS }}-${{ env.ImageVersion }}"
+
+      - name: "Install DNSControl"
+        uses: "./.github/actions/install-dnscontrol"
 
       - name: "Run lints"
         run: "make lint"

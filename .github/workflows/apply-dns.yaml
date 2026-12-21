@@ -1,3 +1,5 @@
+---
+
 # SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
 # SPDX-License-Identifier: CC0-1.0
 
@@ -15,6 +17,10 @@ on:
     branches: ["main"]
     paths: ["domains/**"]
 
+concurrency:
+  group: "apply-dns"
+  cancel-in-progress: false
+
 jobs:
   apply:
     runs-on: "ubuntu-latest"
@@ -22,11 +28,11 @@ jobs:
     steps:
       - name: "Checkout repository"
         uses: "actions/checkout@v7.0.1"
+        with:
+          persist-credentials: false
 
       - name: "Install DNSControl"
-        run: |
-          curl --location --output dnscontrol.deb https://github.com/DNSControl/dnscontrol/releases/download/v5.12.0/dnscontrol-5.12.0.amd64.deb
-          sudo dpkg --install dnscontrol.deb
+        uses: "./.github/actions/install-dnscontrol"
 
       - name: "Apply DNS corrections"
         run: "make domains-apply"
