@@ -3,5 +3,12 @@
 
 [book]
 title = "Jorge Dobón Blanco's HomeLab Documentation"
+description = "A collection of explanations and how-to guides about my home server"
+
 authors = ["Jorge Dobón Blanco <jorge@dobon.dev>"]
 language = "en"
+
+[output.html]
+git-repository-url = "https://github.com/jdobonb/homelab"
+git-repository-icon = "fab-github"
+edit-url-template = "https://github.com/jdobonb/homelab/edit/main/docs/{path}"

@@ -1,0 +1,24 @@
+---
+
+# SPDX-FileCopyrightText: Jorge Dobón Blanco <jorge@dobon.dev>
+# SPDX-License-Identifier: CC0-1.0
+
+name: "Install DNSControl"
+description: "Download and install the latest version of DNSControl into an Ubuntu machine"
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: "Download DNSControl"
+      shell: "sh"
+      run: |
+        curl                      \
+          --fail                  \
+          --location              \
+          --output /tmp/dnscontrol.deb \
+          https://github.com/DNSControl/dnscontrol/releases/download/v5.12.0/dnscontrol-5.12.0.amd64.deb
+
+    - name: "Install DNSControl"
+      shell: "sh"
+      run: "sudo dpkg --install /tmp/dnscontrol.deb"

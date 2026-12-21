@@ -36,9 +36,6 @@ https://github.com/TwiN/gatus/pull/1360
     - sudo hostnamectl set-hostname mad-mon-01
     - ...
 
-- IPv4 e IPv6 fijas
-    - Añadir a Cloudflare y desactivar la protección
-
 - systemctl --user daemon-reload
 - sudo usermod -a -G systemd-journal podman
 
