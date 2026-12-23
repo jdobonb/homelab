@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: "Install linting dependencies provided by Canonical"
-        uses: "awalsh128/cache-apt-pkgs-action@v2.0.4"
+        uses: "awalsh128/cache-apt-pkgs-action@v2.1.0"
         with:
           packages: "reuse shfmt shellcheck yamllint"
           version: "${{ env.ImageOS }}-${{ env.ImageVersion }}"
